@@ -1,0 +1,33 @@
+# Compiled Arma 3 distributions & PBO binaries (published via GitHub Releases, not Git)
+@InventoryDumper/
+@InventoryDumper.zip
+*.pbo
+*.bisign
+*.ebo
+
+# Cryptography & secrets — NEVER commit private signing keys or local env files
+*.biprivatekey
+.env
+.env.*
+!.env.example
+
+# Third-party reference binaries (e.g., Antistasi maps.pbo / core.pbo used for local testing)
+docs/maps/
+
+# Generated release & build staging folders
+release/
+mission_template/
+dist/
+build/
+
+# Python / OS / Editor artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.bak
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

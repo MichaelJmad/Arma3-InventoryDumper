@@ -1,0 +1,9 @@
+{
+  "projectCode": "INVD",
+  "projectName": "Inventory Dumper: Logistics Edition",
+  "currentVersion": "2.1.0",
+  "build": 9,
+  "lastUpdated": "2026-12-03",
+  "author": "MichaelJMAD",
+  "dependencies": ["CBA_A3"]
+}

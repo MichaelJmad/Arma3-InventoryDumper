@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="InventoryDumper">
+    <Package name="InventoryDumper_Main">
+        <!-- Brand & Main Categories -->
+        <Key ID="STR_ivn_dumper_Category">
+            <English>Inventory Dumper: Logistics Edition</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_General">
+            <English>1. General &amp; Interaction</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_Timing">
+            <English>2. Timing &amp; Interruption</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_Dump">
+            <English>3. Dump Module</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_Collect">
+            <English>4. Collect Module</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_Transfer">
+            <English>5. Transfer Module</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_Capacity">
+            <English>6. Capacity Override</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Category_Ammo">
+            <English>7. Ammo &amp; Magazine Logistics</English>
+        </Key>
+
+        <!-- General & Interaction Settings -->
+        <Key ID="STR_ivn_dumper_InteractionType">
+            <English>Interaction Mode</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_InteractionType_Desc">
+            <English>Delivery mechanism: Auto (ACE if present), Scroll Only, ACE Only, Both, Hotkeys Only, or Disabled.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Interaction_Auto">
+            <English>Auto (ACE if available, otherwise Scroll)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Interaction_ScrollOnly">
+            <English>Scroll Menu Only</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Interaction_AceOnly">
+            <English>ACE Interaction Only</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Interaction_Both">
+            <English>Both (Scroll &amp; ACE)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Interaction_HotkeysOnly">
+            <English>Hotkeys Only (Both Menus Disabled)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Interaction_Disabled">
+            <English>Disabled</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_IgnoreLocked">
+            <English>Honor Container Locks</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_IgnoreLocked_Desc">
+            <English>When enabled, locked vehicles, crates, and Antistasi containers cannot be dumped, collected, or transferred.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_InterruptOnAction">
+            <English>Interrupt on Movement / Damage</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_InterruptOnAction_Desc">
+            <English>Aborts progress bar if player moves > 1.5m, takes damage, or discharges a weapon.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_UseCustomProgressBar">
+            <English>Use Custom Tactical Progress Bar HUD</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_UseCustomProgressBar_Desc">
+            <English>Displays the redesigned glassmorphic logistics progress bar with module icons (Magazine Reload and Inventory Dumper). Disable to use ACE3 default progress bar when ACE3 is loaded.</English>
+        </Key>
+
+        <!-- Timing & Scaling Settings -->
+        <Key ID="STR_ivn_dumper_DumpDuration">
+            <English>Base Dump Duration (Seconds)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_DumpDuration_Desc">
+            <English>Base duration before dynamic scaling is applied.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableDumpScaling">
+            <English>Enable Scaled Dump Timing</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableDumpScaling_Desc">
+            <English>Dynamically scale dump duration based on total cargo item count.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableCollectScaling">
+            <English>Enable Scaled Collect Timing</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableCollectScaling_Desc">
+            <English>Dynamically scale collection duration based on nearby cargo count.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TimeGround">
+            <English>Time per Ground Weapon Holder (s)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TimeGround_Desc">
+            <English>Additional duration scaled per nearby ground weapon holder.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TimeBody">
+            <English>Time per Casualty Body (s)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TimeBody_Desc">
+            <English>Additional duration scaled per casualty body.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TimeVehicle">
+            <English>Time per Container / Vehicle (s)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TimeVehicle_Desc">
+            <English>Additional duration scaled per container or vehicle.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_MaxDuration">
+            <English>Maximum Duration Cap (Seconds)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_MaxDuration_Desc">
+            <English>Maximum upper time limit for any dump, collect, transfer, or repack action.</English>
+        </Key>
+
+        <!-- Master Toggles -->
+        <Key ID="STR_ivn_dumper_EnableDump">
+            <English>Enable Dump Module</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableDump_Desc">
+            <English>Master switch for ground dumping actions and menus.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableCollect">
+            <English>Enable Collect Module</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableCollect_Desc">
+            <English>Master switch for localized loot collection actions and menus.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableTransferWalk">
+            <English>Enable Transfer (Walk-to-Deposit)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableTransferWalk_Desc">
+            <English>Enable point-to-point tagging and walking between containers.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableTransferRadius">
+            <English>Enable Transfer (Proximity Radius)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableTransferRadius_Desc">
+            <English>Enable direct area transfer to nearby containers within radius.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableCapacityOverride">
+            <English>Enable Capacity Multiplier</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableCapacityOverride_Desc">
+            <English>Allow script actions to pack containers beyond stock capacity limits.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CapacityMultiplier">
+            <English>Capacity Multiplier</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CapacityMultiplier_Desc">
+            <English>Cargo capacity multiplier for vehicles and containers (1.0x to 10.0x).</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_EnableAmmoModule">
+            <English>Enable Ammo Logistics Module</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_EnableAmmoModule_Desc">
+            <English>Master switch for magazine repacking, belt deconstruction, and caliber cross-loading.</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_EnableTacticalModes">
+            <English>Enable Tactical Stance Modes</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_EnableTacticalModes_Desc">
+            <English>Enforce Bench Repack (Crouch/Prone/Crate) vs Combat Repack (Standing on-foot with fumble chance).</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_StrictTracerCheck">
+            <English>Enforce Tracer Ammunition Rules</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_StrictTracerCheck_Desc">
+            <English>When enabled, packing tracer magazines requires a tracer ammunition source. When disabled, standard ball ammo can pack tracer magazines of the same caliber.</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_EnableAmmoSound">
+            <English>Enable Magazine Repack &amp; Drop Sounds</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_EnableAmmoSound_Desc">
+            <English>Plays magazine loading audio while repacking or consolidating magazines, and a bullet drop sound when fumbling a round in Combat Mode. Stops immediately on completion or cancellation.</English>
+        </Key>
+
+        <!-- Collect Settings -->
+        <Key ID="STR_ivn_dumper_CollectRadius">
+            <English>Collection Radius (Meters)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectRadius_Desc">
+            <English>Radius around destination container to search for items.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectGround">
+            <English>Collect Ground Holders</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectGround_Desc">
+            <English>Collect items from loose ground weapon holders.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectBodies">
+            <English>Collect Dead Casualties</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectBodies_Desc">
+            <English>Collect gear and weapons from dead casualties.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectVehicles">
+            <English>Collect Other Vehicles / Crates</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_CollectVehicles_Desc">
+            <English>Collect items from surrounding vehicles or supply boxes.</English>
+        </Key>
+
+        <!-- Transfer Settings -->
+        <Key ID="STR_ivn_dumper_TransferRadius">
+            <English>Transfer Leash Radius (Meters)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_TransferRadius_Desc">
+            <English>Maximum distance allowed between source and destination containers during Walk-to-Deposit transfer.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableTransferSound">
+            <English>Enable Cargo Transfer Walking Sound</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_EnableTransferSound_Desc">
+            <English>Plays a gravel walking sound while transferring cargo between containers. Stops immediately on completion or cancellation.</English>
+        </Key>
+
+        <!-- Actions (Localized Action Menu Titles) -->
+        <Key ID="STR_ivn_dumper_Action_Dump">
+            <English>Dump Cargo</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_DumpVehicle">
+            <English>Dump Vehicle Cargo</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_DumpContainer">
+            <English>Dump Container Cargo</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_StripCasualty">
+            <English>Strip Casualty Equipment</English>
+        </Key>
+
+        <Key ID="STR_ivn_dumper_Action_Collect">
+            <English>Collect Nearby Cargo</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_CollectVehicle">
+            <English>Collect Nearby Cargo to Vehicle</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_CollectContainer">
+            <English>Collect Nearby Cargo to Container</English>
+        </Key>
+
+        <Key ID="STR_ivn_dumper_Action_TagSource">
+            <English>Tag as Transfer Source</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_TransferTo">
+            <English>Transfer Cargo from [%1] (%2m)</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_CancelTag">
+            <English>Cancel Transfer Tag</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Action_TransferRadius">
+            <English>Transfer Cargo to Nearby Containers</English>
+        </Key>
+
+        <Key ID="STR_ivn_ammo_Action_RepackGUI">
+            <English>Ammo Repack &amp; Belting</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Action_Consolidate">
+            <English>Consolidate Like Magazines</English>
+        </Key>
+
+        <!-- Keybind Names -->
+        <Key ID="STR_ivn_dumper_Key_Dump">
+            <English>Dump Inventory</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Key_Collect">
+            <English>Collect Inventory</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Key_Transfer">
+            <English>Transfer Inventory</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Key_Repack">
+            <English>Ammo Repack Dialog</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Key_Consolidate">
+            <English>Quick Magazine Consolidate</English>
+        </Key>
+
+        <!-- Progress Bar Titles -->
+        <Key ID="STR_ivn_dumper_Progress_Dumping">
+            <English>Dumping Cargo...</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Progress_Collecting">
+            <English>Collecting Nearby Cargo...</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Progress_Transferring">
+            <English>Transferring Cargo...</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Progress_Repacking">
+            <English>Repacking Ammunition...</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Progress_Consolidating">
+            <English>Consolidating Magazines...</English>
+        </Key>
+
+        <!-- Notification & Status Messages -->
+        <Key ID="STR_ivn_dumper_Msg_Locked">
+            <English>Container is locked.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_NoTarget">
+            <English>No valid target container or casualty in range.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_Interrupted">
+            <English>Action interrupted!</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_DumpSuccess">
+            <English>Successfully dumped %1 items to the ground.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_CollectSuccess">
+            <English>Successfully collected %1 items into cargo.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_CollectPartial">
+            <English>Collected %1 items. Container capacity reached — %2 item(s) remained.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_CollectEmpty">
+            <English>No collectable items found within %1m.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_CollectFull">
+            <English>Container capacity reached. Some items remained.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_TagSuccess">
+            <English>Tagged [%1] as source. Move to destination container.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_TagCancelled">
+            <English>Transfer tag cancelled.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_TagExpired">
+            <English>Transfer tag expired or exceeded leash range.</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Msg_TransferSuccess">
+            <English>Successfully transferred %1 items from [%2].</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Msg_ConsolidateSuccess">
+            <English>Consolidated %1 magazines into full rounds.</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Msg_Fumble">
+            <English>Fumbled under fire! 1 round dropped on the ground.</English>
+        </Key>
+
+        <!-- Ammo GUI Disclaimers & Stances -->
+        <Key ID="STR_ivn_ammo_BenchMode_Disclaimer">
+            <English>Combat Mode: Crouch/Prone or stand near a vehicle/crate for Bench Mode to prevent dropping rounds.</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_BenchMode_Active">
+            <English>BENCH MODE ACTIVE (100% Round Retention)</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_CombatMode_Active">
+            <English>COMBAT MODE ACTIVE (Fast / Risk of Dropping)</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Btn_Max">
+            <English>MAX</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Chk_PoolSources">
+            <English>Consolidate Like Sources (Pool All)</English>
+        </Key>
+        <Key ID="STR_ivn_ammo_Msg_TracerMismatch">
+            <English>TRACER MISMATCH! Target requires tracer ammunition.</English>
+        </Key>
+
+        <!-- Cargo Filters -->
+        <Key ID="STR_ivn_dumper_Filter_All">
+            <English>All Items</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Filter_Ammo">
+            <English>Ammunition &amp; Magazines</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Filter_Medical">
+            <English>Medical Supplies</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Filter_Weapons">
+            <English>Weapons &amp; Attachments</English>
+        </Key>
+        <Key ID="STR_ivn_dumper_Filter_Equipment">
+            <English>Equipment &amp; Uniforms</English>
+        </Key>
+    </Package>
+</Project>

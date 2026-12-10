@@ -1,0 +1,12 @@
+name = "Inventory Dumper: Logistics Edition";
+author = "MichaelJMAD";
+tooltip = "Inventory Dumper: Logistics Edition";
+tooltipOwned = "Inventory Dumper: Logistics Edition";
+overview = "Tactical logistics suite featuring rapid ground dumping, localized loot collection, point-to-point container transfer, and comprehensive magazine logistics with zero-patch weapon mod support.";
+actionName = "GitHub";
+action = "https://github.com/MichaelJmad/Arma3-InventoryDumper";
+description = "Comprehensive tactical ground and container logistics. Dump inventories, collect nearby cargo, transfer between containers, repack magazines, and deconstruct belts with full ACE3 and scroll menu integration. Audio credits: Magazine reload & gravel walking sounds (royalty-free) from Freesound.com; bullet drop sound (royalty-free) from BigSoundBank.com.";
+picture = "inventorydumper.png";
+logo = "icon_inventory_dumper_ca.paa";
+logoOver = "icon_inventory_dumper_ca.paa";
+logoSmall = "icon_inventory_dumper_ca.paa";

@@ -1,0 +1,21 @@
+* text=auto
+
+# Arma 3 text configs & scripts
+*.sqf text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.ext text eol=lf
+*.xml text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+
+# Arma 3 binary assets
+*.paa binary
+*.ogg binary
+*.wss binary
+*.png binary
+*.jpg binary
+*.bikey binary
+*.pbo binary
+*.bisign binary
