@@ -2,8 +2,8 @@
 
 [b]Inventory Dumper: Logistics Edition[/b] is a modular, multiplayer-safe Arma 3 battlefield logistics suite. Dump vehicle or crate cargo onto the ground for sorting, sweep loose battlefield loot and casualties into your supply truck, transfer freight between containers, or repack and deconstruct machine gun belts into carried rifle magazines—all with full [b]ACE3 interaction parity[/b], automatic [b]vanilla scroll-wheel fallback[/b], configurable [b]CBA keybindings[/b], custom [b]6 FPS animated progress HUD[/b], and immersive logistics audio.
 
-[b]🔗 Official GitHub Repository & Issue Tracker:[/b] [url=https://github.com/MichaelJmad/Arma3-InventoryDumper]https://github.com/MichaelJmad/Arma3-InventoryDumper[/url]
-[i]Report bugs, request features, download standalone releases, or follow the upcoming zero-client-mod Mission Patcher on GitHub![/i]
+[b]🔗 Official GitHub Repository, Issue Tracker & Zero-Client-Mod Tools:[/b] [url=https://github.com/MichaelJmad/Arma3-InventoryDumper]https://github.com/MichaelJmad/Arma3-InventoryDumper[/url]
+[i]Want to run Inventory Dumper on a server with ZERO extra client mod downloads (Antistasi Ultimate, Wasteland, Liberation, or custom missions)? Download the standalone [b]Mission Patcher[/b] or the separate [b]Mission Template[/b] (with manual install directions) from our [url=https://github.com/MichaelJmad/Arma3-InventoryDumper/releases]GitHub Releases[/url] — kept separate from the Steam mod to keep downloads small![/i]
 
 [hr]
 
@@ -44,7 +44,7 @@ Every single feature, timer, interaction style, and audio/HUD preference can be 
 [b]How Settings Work Across Deployment Modes:[/b]
 [list]
 [*] [b]Full Mod (-mod=@InventoryDumper):[/b] Configure live in-game via [b]ESC -> Options -> Addon Options -> Inventory Dumper: Logistics Edition[/b] (or via your server's [i]cba_settings.sqf[/i]). Settings marked [b][Server][/b] are controlled by the server/mission; settings marked [b][Client][/b] are personal player preferences.
-[*] [b]Mission-Embedded / Mission Patcher Package (Zero Client Mods — Coming in v2.2):[/b] Uses the [b]exact same 27 settings[/b] stored in [i]invd\invd_settings.sqf[/i]. On servers with [i]@CBA_A3[/i], all settings still appear in [i]Addon Options[/i] pre-loaded with your mission defaults; on pure-vanilla servers (no CBA), your baked settings apply automatically with zero client mods required.
+[*] [b]Mission-Embedded / Mission Patcher Package (Zero Client Mods — Available on GitHub):[/b] Uses the [b]exact same 27 settings[/b] stored in [i]invd\invd_settings.sqf[/i] (tune settings in-game and run [i][] call ivn_dumper_fnc_exportSettings;[/i] to export your custom server table!). On servers with [i]@CBA_A3[/i], all settings still appear in [i]Addon Options[/i] pre-loaded with your mission defaults; on pure-vanilla servers (no CBA), your baked settings apply automatically with zero client mods required. See the [url=https://github.com/MichaelJmad/Arma3-InventoryDumper/blob/main/docs/MANUAL_MISSION_INSTALL.md]Manual Mission Template Install Guide[/url] or [url=https://github.com/MichaelJmad/Arma3-InventoryDumper/blob/main/tools/mission_patcher/README.md]Mission Patcher Guide[/url] on GitHub.
 [/list]
 
 [b]1. General & Interaction[/b]

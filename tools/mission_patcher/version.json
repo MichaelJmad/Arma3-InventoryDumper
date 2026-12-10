@@ -1,9 +1,9 @@
 {
   "projectName": "Inventory Dumper Mission Patcher",
   "projectCode": "INVD-PATCHER",
-  "currentVersion": "0.1.0-alpha",
+  "currentVersion": "1.0.0",
   "build": 1,
   "author": "MichaelJMAD",
   "minPayloadSchemaVersion": "1.0",
-  "status": "Sub-Project Initialized — Ready for Phase 1 Implementation"
+  "status": "v1.0.0 Release Build"
 }

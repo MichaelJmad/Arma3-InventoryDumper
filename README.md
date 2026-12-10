@@ -35,9 +35,10 @@ A modular, multiplayer-safe Arma 3 battlefield logistics suite for rapid ground 
 ### Option 2: Optional Client Sideloading (Server Key Whitelist)
 Want players to optionally run `@InventoryDumper` on your server without forcing everyone to subscribe? Copy `keys/InventoryDumper.bikey` into your server's `keys/` directory.
 
-### Option 3: Zero-Client-Mod Server Setup (Mission Patcher — Coming in `v2.2.0`)
-Hosting a server where players should not have to download any extra mod (such as **Antistasi Ultimate**, **Antistasi Community**, **A3Wasteland**, **KP Liberation**, **Invade & Annex**, or custom Eden missions)?
-* See **[tools/mission_patcher/README.md](tools/mission_patcher/README.md)** — our standalone Mission Patcher embeds Inventory Dumper directly into your mission `.pbo` and automatically fetches the latest verified mission payload from this repository's GitHub Releases.
+### Option 3: Zero-Client-Mod Server Setup (Mission Patcher & Separate Mission Template)
+Hosting a server where players should not have to download any extra mod (such as **Antistasi Ultimate**, **Antistasi Community**, **A3Wasteland**, **KP Liberation**, **Invade & Annex**, or custom Eden missions)? To keep the Steam Workshop `@InventoryDumper` download lean, both zero-client-mod options are distributed separately via **[GitHub Releases](https://github.com/MichaelJmad/Arma3-InventoryDumper/releases)**:
+* **Easiest (No Coding — Automated GUI/CLI):** Download **`InventoryDumper_MissionPatcher_v1.0.0_win64.zip`** ([User Guide](tools/mission_patcher/README.md)) — automatically pulls the latest verified mission payload from GitHub Releases and patches Antistasi or standard mission `.pbo` files safely in 4 clicks.
+* **Manual Drop-In (Eden / Mission Makers):** Download **`InventoryDumper_MissionTemplate_vX.Y.Z.zip`** from GitHub Releases and follow our step-by-step **[Manual Mission Template Install Guide](docs/MANUAL_MISSION_INSTALL.md)**.
 
 ---
 
@@ -47,7 +48,7 @@ Every module, timer, interaction style, and audio/HUD option can be individually
 
 ### How Settings Work Across Deployment Modes
 * **Full Mod (`-mod=@InventoryDumper` + `@CBA_A3`):** Configure live in-game via **`ESC -> Options -> Addon Options -> Inventory Dumper: Logistics Edition`** (or via your server's `cba_settings.sqf`). Settings marked **Server** apply globally across the server/mission; settings marked **Client** are individual player preferences.
-* **Mission-Embedded / Mission Patcher Package (`v2.2.0`):** Uses the **exact same 27 settings** stored cleanly inside `invd\invd_settings.sqf` (without modifying Antistasi's or your mission's `cba_settings.sqf`).
+* **Mission-Embedded / Mission Patcher Package (Zero Client Mods):** Uses the **exact same 27 settings** stored cleanly inside `invd\invd_settings.sqf` (without modifying Antistasi's or your mission's `cba_settings.sqf`). Tune settings in-game with CBA and run `[] call ivn_dumper_fnc_exportSettings;` to export your exact server table straight into the Mission Patcher or manual template!
   * **With `@CBA_A3` on server:** All 27 settings still appear in `Addon Options`, pre-populated with your mission's baked defaults.
   * **Pure-Vanilla Server (No `@CBA_A3`):** All 24 server rules and 3 client defaults load automatically at mission start with zero mods required.
 

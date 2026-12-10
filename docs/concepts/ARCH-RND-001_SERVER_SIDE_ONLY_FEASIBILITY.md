@@ -62,10 +62,10 @@ Instead of crippling the flagship mod to squeeze into `-serverMod=`, three clean
 * **Full Feature Parity:** Custom HUDs, 6 FPS icons, custom audio, ACE3, CBA Settings (Server/Mission/Client), Keybinds, Localization, `CONCEPT-004` Collection GUI, `CONCEPT-005` Physical Empty Shells.
 * **Best For:** Unit/clan modpacks, Antistasi/Liberation/Zeus servers, Steam Workshop users, SP & Hosted Coop.
 
-### Option 2: Mission-Embedded Drop-In Template (`@InventoryDumper\mission_template\`) — APPROVED "ZERO CLIENT MODS" SOLUTION!
+### Option 2: Separate Mission-Embedded Template & Patcher (GitHub Releases) — APPROVED "ZERO CLIENT MODS" SOLUTION!
 * **Key Arma 3 Engine Advantage:** Unlike `-serverMod=`, **everything packed inside a Mission `.pbo` IS automatically downloaded by every connecting client!**
-* **Packaging Plan (`v2.2.0` / Future Release):**
-  - Package a ready-to-use `mission_template\` folder directly inside `@InventoryDumper\` alongside step-by-step installation instructions (`README_MISSION_TEMPLATE.md`) and an automated `--export-mission-template` build flag in `scripts/pack_invd.py` so it never drifts out of sync with the mod!
+* **Packaging Plan (`v2.2.0` — Separate from `@InventoryDumper` to Keep Steam Mod Lean):**
+  - Keep `mission_template\` **separate** from `@InventoryDumper\` (do NOT bloat the Steam Workshop mod!). Distribute `InventoryDumper_MissionTemplate_vX.Y.Z.zip` + `payload_manifest.json` + `README_MANUAL_INSTALL.md` via GitHub Releases (`MichaelJmad/Arma3-InventoryDumper`), generated automatically via `Scripts/pack_invd.py --export-mission-template`, alongside the standalone `InventoryDumper_MissionPatcher` GUI/CLI (`tools/mission_patcher/`). Link to GitHub from Steam Workshop for both automated patching and manual drop-in setup.
 * **What You Keep (100% Parity with Client Mod):**
   - All 5 core subsystems (`Dump`, `Collect`, `Transfer`, `Ammo Repack`, `Consolidate`).
   - All **21 custom `.paa` icons** and **6 FPS progress bar animations** (referenced via mission-relative paths `invd\ui\...`).
