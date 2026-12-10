@@ -204,9 +204,14 @@ def validate_payload_dir(
             return False, "0.0.0", 0, diags
 
         if isinstance(manifest, dict):
-            version = str(manifest.get("version") or manifest.get("currentVersion") or version)
+            version = str(
+                manifest.get("invd_version")
+                or manifest.get("version")
+                or manifest.get("currentVersion")
+                or version
+            )
             try:
-                build = int(manifest.get("build", 0))
+                build = int(manifest.get("invd_build", manifest.get("build", 0)))
             except (TypeError, ValueError):
                 build = 0
 
@@ -395,11 +400,12 @@ def _try_fetch_github_latest(
         return None, diags
 
     version = str(
-        manifest.get("version")
+        manifest.get("invd_version")
+        or manifest.get("version")
         or release.get("tag_name", "0.0.0")
     ).lstrip("vV")
     try:
-        build = int(manifest.get("build", 0))
+        build = int(manifest.get("invd_build", manifest.get("build", 0)))
     except (TypeError, ValueError):
         build = 0
 
@@ -413,7 +419,8 @@ def _try_fetch_github_latest(
 
     # Locate the matching MissionTemplate ZIP asset on the release.
     expected_zip_name = str(
-        manifest.get("archive_name")
+        manifest.get("zip_filename")
+        or manifest.get("archive_name")
         or manifest.get("asset_name")
         or manifest.get("zip_name")
         or ""
