@@ -1,90 +1,127 @@
-[h1]Inventory Dumper: Logistics Edition - Advanced Battlefield Logistics Suite[/h1]
+[h1]Inventory Dumper: Logistics Edition — Battlefield Logistics & Magazine Management Suite[/h1]
 
-[b]Inventory Dumper: Logistics Edition[/b] is a modular, high-performance Arma 3 battlefield logistics suite. Whether you need to dump vehicle cargo onto the ground for sorting, sweep nearby loot into your supply truck, transfer freight directly between containers, or repack and deconstruct heavy machine gun belts into carried rifle magazines, this mod gives you total logistical control.
+[b]Inventory Dumper: Logistics Edition[/b] is a modular, multiplayer-safe Arma 3 battlefield logistics suite. Dump vehicle or crate cargo onto the ground for sorting, sweep loose battlefield loot and casualties into your supply truck, transfer freight between containers, or repack and deconstruct machine gun belts into carried rifle magazines—all with full [b]ACE3 interaction parity[/b], automatic [b]vanilla scroll-wheel fallback[/b], configurable [b]CBA keybindings[/b], custom [b]6 FPS animated progress HUD[/b], and immersive logistics audio.
 
-Featuring full [b]ACE3 interaction parity[/b] (with autonomous fallback to the vanilla scroll wheel), dedicated [b]CBA keybindings[/b], a high-contrast [b]aviation color palette[/b], [b]3D world-space markers[/b], [b]tether telemetry widgets[/b], an incremental [b]round-by-round ammo transaction engine[/b], and [b]zero-patch universal mod support[/b], this suite adapts seamlessly to any playstyle or milsim standard.
+[b]🔗 Official GitHub Repository & Issue Tracker:[/b] [url=https://github.com/MichaelJmad/Arma3-InventoryDumper]https://github.com/MichaelJmad/Arma3-InventoryDumper[/url]
+[i]Report bugs, request features, download standalone releases, or follow the upcoming zero-client-mod Mission Patcher on GitHub![/i]
 
 [hr]
 
-[h1]🚀 What's New in v2.1 (Logistics Edition)[/h1]
+[h1]🚀 What's New in v2.1.0 (Logistics Edition — Build 9)[/h1]
 [list]
-[*] [b]📦 Multi-PBO Modular Decomposition:[/b]
-[list]
-[*] Partitioned into 5 discrete components: [i]main.pbo[/i], [i]dump.pbo[/i], [i]collect.pbo[/i], [i]transfer.pbo[/i], and [i]ammo.pbo[/i].
-[*] Enables server administrators to enable or omit specific features simply by managing PBOs.
-[/list]
+[*] [b]📦 Multi-PBO Modular Architecture:[/b] Split into 5 independent signed PBOs ([i]main.pbo[/i], [i]dump.pbo[/i], [i]collect.pbo[/i], [i]transfer.pbo[/i], [i]ammo.pbo[/i]). Server admins can disable individual features via CBA settings or remove optional feature PBOs cleanly.
+[*] [b]💀 Accurate Dead-Body Sweeping & MP-Safe Corpse Stripping:[/b] Sweeps dead casualties reliably across dedicated servers and Headless Clients, uses best-fit container packing, synchronizes Arma's inventory weight bar ([i]setMaxLoad[/i]) with the Capacity Multiplier, and safely refunds any uncollected corpse remainder onto the ground so zero loot is ever lost.
 [*] [b]🚚 Dual-Engine Container Transfer System:[/b]
 [list]
-[*] [b]System A (Walk-to-Deposit):[/b] Walk to Container A -> "Tag as Transfer Source" -> Walk to Container B -> "Transfer Cargo to Here".
-[*] [b]3D World-Space Marker (Draw3D):[/b] Renders a tactical logistics cargo icon and live distance readout floating over the tagged source container.
-[*] [b]3-Stage Color-Coded Tether Telemetry HUD:[/b] Real-time on-screen telemetry widget transitioning from Safe Green (< 70% leash), to Caution Amber (70-89% leash), to Critical Pulsing Red (>= 90% leash) warning when approaching the leash boundary.
-[*] [b]System B (Proximity Radius Transfer):[/b] Direct bulk transfer from a source container to all valid, unlocked containers in radius.
+[*] [b]Walk-to-Deposit:[/b] Tag Container A -> walk to Container B with a 3D world-space icon and 3-stage color-coded leash telemetry HUD (Green / Amber / Red) -> deposit cargo atomically.
+[*] [b]Proximity Radius Transfer:[/b] Bulk-transfer cargo directly to all valid, unlocked containers in range.
 [/list]
 [*] [b]🎯 Ammo & Magazine Logistics Engine (ammo.pbo):[/b]
 [list]
-[*] [b]Belt-to-Mag Deconstruction:[/b] Break down 100, 150, or 200-round vehicle and LMG belts into standard rifle magazines for carried weapons.
-[*] [b]Cross-Platform Magazine Conversion:[/b] Strip 7.62x39mm rounds from looted AKM mags and repack them into AK-12 mags; convert 5.56 G36 mags into STANAG mags; convert 9mm SMG mags into sidearm mags.
-[*] [b]Container Proximity Sourcing (Field Armory within 2m):[/b] Repack directly from nearby vehicle trunks or ammo crates without moving heavy ammo boxes into your personal inventory.
-[*] [b]One-Click Like-for-Like Combat Consolidation:[/b] Instant context action merging fragmented magazines of identical classes across Uniform, Vest, and Backpack into full magazines without opening the GUI.
-[*] [b]Tactical Stance Modes (Bench vs. Combat):[/b] Bench Mode (Crouch, Prone, or near crate/vehicle) guarantees 100% round retention; Combat Mode (standing on foot) runs 2x faster with a slight fumble chance (3%).
-[*] [b]Lightweight Custom GUI (RscDisplayAmmoRepack):[/b] Glassmorphic dialog with Source Ammo list, Target Magazine cards, quantity stepper, real-time round budget telemetry, and a dynamic Bench Mode disclaimer banner.
-[*] [b]Strict Ammo Conservation & Incremental Transaction Shield:[/b] Zero free ammo. Mid-sequence abort preserves the exact unspent round count in the source belt (e.g. 49 rounds remaining in 100-round belt).
-[*] [b]Zero-Patch Universal Mod Support:[/b] Dynamically resolves all third-party weapon mods (RHS, CUP, NIArsenal, 3CB) via [i]compatibleMagazines[/i], [i]CfgAmmo[/i] inheritance, and semantic caliber tokens.
+[*] [b]Belt-to-Mag Deconstruction & Caliber Cross-Loading:[/b] Convert LMG belts or looted enemy magazines into carried rifle/sidearm magazines across vanilla and modded weapons (RHS, CUP, 3CB, NIArms) with zero compatibility patches.
+[*] [b]Smart Infantry & Tracer Filtering:[/b] Automatically blocks vehicle minigun belts and AT missiles/rockets from repack lists, sorts carried-weapon targets to the top, filters targets live by selected source caliber, and hides unavailable tracer targets when strict tracer rules are enabled.
+[*] [b]Field Armory Sourcing (2m), Quick Consolidate & Bench vs. Combat Stances:[/b] Repack directly from nearby crates/vehicles, merge partial magazines in one click, and guarantee 100% round retention while crouched, prone, or near a container.
 [/list]
-[*] [b]🎨 Aviation High-Contrast Palette:[/b] Replaced low-contrast cyan with high-visibility Tactical Amber ([b]#FFBF00[/b]), Signal Orange ([b]#FF8C00[/b]), Safety Tangerine ([b]#FF6600[/b]), and Tactical Emerald Green ([b]#2ECC71[/b]).
-[*] [b]🔊 Immersive Logistics Audio Effects:[/b] Authentic magazine loading audio during repacking/consolidation, bullet drop audio on Combat Mode fumbles, and gravel walking footsteps during cargo transfers — each with dedicated client-side CBA mute toggles and immediate stop upon completion or cancellation.
-[*] [b]⚖️ Universal Capacity Multiplier:[/b] CBA slider (1.0x to 10.0x) allowing script actions to pack containers and trucks beyond stock vanilla engine limits.
+[*] [b]🎨 Tactical Glassmorphic HUD, 6 FPS Animated Icons & Audio:[/b] High-contrast aviation palette (Amber, Orange, Tangerine, Emerald), 6 FPS animated progress icons per module, and magazine reload / bullet fumble / gravel walking audio with client-side mute toggles and instant cancel stop.
 [/list]
 
 [hr]
 
-[h1]✨ Core Features[/h1]
+[h1]✨ Core Capabilities[/h1]
 [list]
-[*] [b]Smart Ground Dumping:[/b] Recursively unpacks items from Backpacks, Vests, and Uniforms inside the target, spawning everything cleanly on the ground in an organized weapon holder.
-[*] [b]Weapon Attachment Stripping:[/b] Automatically removes scopes, suppressors, pointers, bipods, and loaded magazines, placing bare base weapons and stripped attachments side-by-side.
-[*] [b]Area Loot Collection:[/b] Sweeps nearby ground loot, casualties, and containers directly into your vehicle or storage box with strict capacity limits.
-[*] [b]Universal Lock Defense:[/b] Automatically respects vanilla engine vehicle locks, container inventory locks, ACE vehicle locks, and Antistasi variables ([i]isLocked[/i], [i]A3A_locked[/i]).
-[*] [b]Dynamic Scaled Timing & Interruption:[/b] Timers scale dynamically based on total cargo count; actions automatically abort if you walk away (> 1.5m), bail out, or take damage.
-[*] [b]CBA Keybindings:[/b] Configurable unassigned hotkeys for Dump, Collect, Transfer, Ammo Repack, and Consolidate.
+[*] [b]Smart Ground Dumping:[/b] Recursively unpacks backpacks, vests, and uniforms inside containers/vehicles/casualties, stripping weapon optics, suppressors, pointers, bipods, and loaded magazines neatly onto the ground.
+[*] [b]Area Loot Collection:[/b] Sweeps loose ground piles, dead casualties, and optionally nearby unlocked crates/vehicles into your destination container while respecting real storage limits and cleaning up empty ground holders.
+[*] [b]Universal Lock Defense:[/b] Automatically honors vanilla vehicle locks, container [i]lockedInventory[/i], ACE vehicle locks, and Antistasi lock variables ([i]isLocked[/i], [i]A3A_locked[/i]).
+[*] [b]Dynamic Scaled Timing & Interruption:[/b] Action durations scale with cargo count up to a configurable cap and cancel cleanly if you move away, change stance, fire, or take damage.
 [/list]
 
 [hr]
 
-[h1]⚙️ Modular CBA Settings Reference[/h1]
+[h1]⚙️ Complete Settings Reference (Full Mod & Mission-Embedded Package)[/h1]
 
-Every single feature, timer, and presentation mode can be enabled, adjusted, or disabled entirely at the user's or server administrator's leisure via [b]Options -> Addon Options -> Inventory Dumper: Logistics Edition[/b]:
+Every single feature, timer, interaction style, and audio/HUD preference can be turned [b]ON or OFF[/b] independently.
 
+[b]How Settings Work Across Deployment Modes:[/b]
 [list]
-[*] [b]Interaction Mode:[/b] Auto (0 - Default), Scroll Only (1), ACE Only (2), Both (3), Hotkeys Only (4), Disabled (5).
-[*] [b]Honor Container Locks:[/b] When enabled, locked containers, vehicles, and Antistasi caches cannot be dumped, collected, or transferred.
-[*] [b]Interrupt on Movement / Damage:[/b] Automatically cancels active actions if the player moves or takes incoming fire.
-[*] [b]Enable Dump Module:[/b] Master switch for ground dumping.
-[*] [b]Enable Collect Module:[/b] Master switch for loot collection.
-[*] [b]Collection Radius:[/b] Configurable from 1m to 50m (Default: 15m).
-[*] [b]Enable Transfer (Walk-to-Deposit):[/b] Master switch for point-to-point tagging and walking.
-[*] [b]Enable Transfer (Proximity Radius):[/b] Master switch for direct area transfer.
-[*] [b]Transfer Leash Radius:[/b] Maximum tether distance between containers (5m to 50m, Default: 25m).
-[*] [b]Enable Cargo Transfer Walking Sound:[/b] Client-side toggle for gravel walking sound effects during cargo transfers (Default: Enabled).
-[*] [b]Capacity Multiplier:[/b] Expands cargo capacity from 1.0x to 10.0x (Default: 2.0x).
-[*] [b]Enable Ammo Logistics Module:[/b] Master switch for magazine repacking and belt deconstruction.
-[*] [b]Enable Tactical Stance Modes:[/b] Enforces Bench Mode (Crouch/Prone/Crate) vs Combat Mode (Standing on foot).
-[*] [b]Enforce Tracer Ammunition Rules:[/b] Requires tracer ammo sources when packing dedicated full-tracer magazines (Default: Enabled).
-[*] [b]Enable Magazine Repack & Drop Sounds:[/b] Client-side toggle for magazine loading and combat fumble bullet drop sounds (Default: Enabled).
+[*] [b]Full Mod (-mod=@InventoryDumper):[/b] Configure live in-game via [b]ESC -> Options -> Addon Options -> Inventory Dumper: Logistics Edition[/b] (or via your server's [i]cba_settings.sqf[/i]). Settings marked [b][Server][/b] are controlled by the server/mission; settings marked [b][Client][/b] are personal player preferences.
+[*] [b]Mission-Embedded / Mission Patcher Package (Zero Client Mods — Coming in v2.2):[/b] Uses the [b]exact same 27 settings[/b] stored in [i]invd\invd_settings.sqf[/i]. On servers with [i]@CBA_A3[/i], all settings still appear in [i]Addon Options[/i] pre-loaded with your mission defaults; on pure-vanilla servers (no CBA), your baked settings apply automatically with zero client mods required.
+[/list]
+
+[b]1. General & Interaction[/b]
+[list]
+[*] [b]Interaction Mode[/b] ([i]ivn_dumper_interactionType[/i] | Default: [i]Auto[/i] | [b]Server[/b]): Controls how actions appear — [i]Auto (ACE if loaded, else Scroll)[/i], [i]Scroll Menu Only[/i], [i]ACE Interaction Only[/i], [i]Both (Scroll & ACE)[/i], [i]Hotkeys Only[/i], or [i]Disabled[/i].
+[*] [b]Honor Container Locks[/b] ([i]ivn_dumper_ignoreLocked[/i] | Default: [i]ON[/i] | [b]Server[/b]): Blocks dumping, collecting, and transferring on locked vehicles, locked crates, ACE-locked vehicles, and Antistasi locked boxes.
+[*] [b]Interrupt on Movement / Damage[/b] ([i]ivn_dumper_interruptOnAction[/i] | Default: [i]ON[/i] | [b]Server[/b]): Immediately aborts active actions if the player moves away, changes stance, fires a weapon, or takes damage.
+[*] [b]Use Custom Tactical Progress Bar HUD[/b] ([i]ivn_dumper_useCustomProgressBar[/i] | Default: [i]ON[/i] | [b]Client[/b]): Shows the glassmorphic HUD with 6 FPS animated module icons. Turn OFF to use ACE3's default progress bar when ACE3 is loaded.
+[/list]
+
+[b]2. Timing & Interruption[/b]
+[list]
+[*] [b]Base Dump Duration[/b] ([i]ivn_dumper_dumpDuration[/i] | Range: [i]0–30s[/i], Default: [i]3.0s[/i] | [b]Server[/b]): Base time to dump cargo (fixed time if scaling is OFF, or starting base time if scaling is ON).
+[*] [b]Enable Scaled Dump Timing[/b] ([i]ivn_dumper_enableDumpScaling[/i] | Default: [i]ON[/i] | [b]Server[/b]): Scales dump duration based on total cargo item count.
+[*] [b]Enable Scaled Collect Timing[/b] ([i]ivn_dumper_enableCollectScaling[/i] | Default: [i]ON[/i] | [b]Server[/b]): Scales collection duration based on nearby ground piles, bodies, and containers.
+[*] [b]Time per Ground Weapon Holder[/b] ([i]ivn_dumper_timeGround[/i] | Range: [i]0–5s[/i], Default: [i]0.5s[/i] | [b]Server[/b]): Additional seconds added per loose ground item pile collected.
+[*] [b]Time per Casualty Body[/b] ([i]ivn_dumper_timeBody[/i] | Range: [i]0–10s[/i], Default: [i]1.5s[/i] | [b]Server[/b]): Additional seconds added per dead body swept during collection.
+[*] [b]Time per Container / Vehicle[/b] ([i]ivn_dumper_timeVehicle[/i] | Range: [i]0–15s[/i], Default: [i]3.0s[/i] | [b]Server[/b]): Additional seconds added per surrounding container or vehicle swept during collection.
+[*] [b]Maximum Duration Cap[/b] ([i]ivn_dumper_maxDuration[/i] | Range: [i]1–60s[/i], Default: [i]30.0s[/i] | [b]Server[/b]): Upper time ceiling so large sweeps or dumps never exceed this duration.
+[/list]
+
+[b]3. Dump Module[/b]
+[list]
+[*] [b]Enable Dump Module[/b] ([i]ivn_dumper_enableDump[/i] | Default: [i]ON[/i] | [b]Server[/b]): Master switch to enable or completely disable all ground dumping & casualty stripping actions and hotkeys.
+[/list]
+
+[b]4. Collect Module[/b]
+[list]
+[*] [b]Enable Collect Module[/b] ([i]ivn_dumper_enableCollect[/i] | Default: [i]ON[/i] | [b]Server[/b]): Master switch to enable or completely disable all nearby loot collection actions and hotkeys.
+[*] [b]Collection Radius[/b] ([i]ivn_dumper_collectRadius[/i] | Range: [i]1–50m[/i], Default: [i]15m[/i] | [b]Server[/b]): Search radius around the destination vehicle or container.
+[*] [b]Collect Ground Holders[/b] ([i]ivn_dumper_collectGround[/i] | Default: [i]ON[/i] | [b]Server[/b]): Include loose ground piles and dropped items when collecting.
+[*] [b]Collect Dead Casualties[/b] ([i]ivn_dumper_collectBodies[/i] | Default: [i]ON[/i] | [b]Server[/b]): Include dead bodies (stripping weapons, gear, and cargo) when collecting.
+[*] [b]Collect Other Vehicles / Crates[/b] ([i]ivn_dumper_collectVehicles[/i] | Default: [i]OFF[/i] | [b]Server[/b]): Also sweep cargo out of other nearby unlocked vehicles and storage boxes.
+[/list]
+
+[b]5. Transfer Module[/b]
+[list]
+[*] [b]Enable Transfer (Walk-to-Deposit)[/b] ([i]ivn_dumper_enableTransferWalk[/i] | Default: [i]ON[/i] | [b]Server[/b]): Master switch for point-to-point container tagging and walking transfers.
+[*] [b]Enable Transfer (Proximity Radius)[/b] ([i]ivn_dumper_enableTransferRadius[/i] | Default: [i]ON[/i] | [b]Server[/b]): Master switch for direct bulk transfer to all nearby unlocked containers.
+[*] [b]Transfer Leash Radius[/b] ([i]ivn_dumper_transferRadius[/i] | Range: [i]5–50m[/i], Default: [i]25m[/i] | [b]Server[/b]): Max tether distance for Walk-to-Deposit transfers (and search range for Proximity Transfers).
+[*] [b]Enable Cargo Transfer Walking Sound[/b] ([i]ivn_dumper_enableTransferSound[/i] | Default: [i]ON[/i] | [b]Client[/b]): Plays gravel walking footsteps during cargo transfers.
+[/list]
+
+[b]6. Capacity Override[/b]
+[list]
+[*] [b]Enable Capacity Multiplier[/b] ([i]ivn_dumper_enableCapacityOverride[/i] | Default: [i]ON[/i] | [b]Server[/b]): Master switch allowing containers and vehicles to hold expanded cargo and synchronizing Arma's inventory bar.
+[*] [b]Capacity Multiplier[/b] ([i]ivn_dumper_capacityMultiplier[/i] | Range: [i]1.0x–10.0x[/i], Default: [i]2.0x[/i] | [b]Server[/b]): Multiplier applied to vanilla and modded container cargo limits.
+[/list]
+
+[b]7. Ammo & Magazine Logistics[/b]
+[list]
+[*] [b]Enable Ammo Logistics Module[/b] ([i]ivn_dumper_enableAmmoModule[/i] | Default: [i]ON[/i] | [b]Server[/b]): Master switch for the Ammo Repack & Belting dialog, caliber conversion, and one-click consolidation.
+[*] [b]Enable Tactical Stance Modes[/b] ([i]ivn_dumper_enableTacticalModes[/i] | Default: [i]ON[/i] | [b]Server[/b]): Enables Bench Mode (Crouch/Prone/near container: 100% round retention) vs. Combat Mode (standing on foot: 2x faster with a slight chance to fumble 1 round).
+[*] [b]Enforce Tracer Ammunition Rules[/b] ([i]ivn_dumper_strictTracerCheck[/i] | Default: [i]ON[/i] | [b]Server[/b]): Requires a tracer ammo source to pack dedicated full-tracer magazines (disable to allow ball ammo to pack tracer mags of the same caliber).
+[*] [b]Enable Magazine Repack & Drop Sounds[/b] ([i]ivn_dumper_enableAmmoSound[/i] | Default: [i]ON[/i] | [b]Client[/b]): Plays magazine loading audio during repacking/consolidation and bullet drop audio on Combat Mode fumbles.
+[/list]
+
+[b]8. Configurable CBA Keybindings[/b] [i](Options -> Controls -> Configure Addons -> Inventory Dumper — all unassigned by default)[/i]
+[list]
+[*] [b]Dump Inventory[/b] • [b]Collect Inventory[/b] • [b]Transfer Inventory[/b] • [b]Ammo Repack Dialog[/b] • [b]Quick Magazine Consolidate[/b]
 [/list]
 
 [hr]
 
-[h1]🤝 Compatibility & Support[/h1]
+[h1]🤝 Compatibility, Mod Support Policy & Server Hosting[/h1]
 [list]
-[*] [b]Arma 3 Version:[/b] Compatible with Arma 3 v2.12+ and 64-bit binaries.
-[*] [b]Multiplayer & Dedicated Servers:[/b] Fully tested in SP, MP, and dedicated environments. Signed with custom mod authority and includes matching public [i].bikey[/i].
-[*] [b]Third-Party Weapon Mods:[/b] 100% compatible with RHS, CUP, NIArsenal, 3CB, and custom community weapon mods.
+[*] [b]Arma 3 Version & MP Safety:[/b] Compatible with Arma 3 v2.12+ (64-bit) across SP, Hosted Coop, Dedicated Servers, and Headless Clients. Signed with dedicated mod authority ([i]InventoryDumper.bikey[/i]).
+[*] [b]Optional Client Sideloading:[/b] Server admins who wish to let players run [i]@InventoryDumper[/i] optionally can drop [i]InventoryDumper.bikey[/i] into the server's [i]keys/[/i] folder.
+[*] [b]Third-Party Mod Support Policy:[/b] Inventory Dumper dynamically resolves weapons, magazines, and containers across a wide variety of popular mods (including RHS, CUP, 3CB, NIArms, ACE3, and Antistasi). However, please understand that [b]supporting a broad range of mods does not mean we can guarantee custom support for every third-party mod[/b] — investigating and maintaining mod-specific patches takes significant development time. If you hit an incompatibility, please open a report on our [url=https://github.com/MichaelJmad/Arma3-InventoryDumper/issues]GitHub Issue Tracker[/url] with your Arma 3 version, modlist, and Steam Workshop links so we can evaluate it on a best-effort basis!
 [/list]
 
 [hr]
 
-[h1]🔊 Audio Credits & Acknowledgments[/h1]
+[h1]🔊 Credits & Acknowledgments[/h1]
 [list]
-[*] [b]Freesound.com:[/b] Magazine reload and gravel walking sound effects provided royalty-free via [url=https://freesound.org]Freesound.com[/url].
-[*] [b]BigSoundBank.com:[/b] Bullet drop sound effect provided royalty-free via [url=https://bigsoundbank.com]BigSoundBank.com[/url].
+[*] [b]Author:[/b] MichaelJMAD
+[*] [b]GitHub Repository:[/b] [url=https://github.com/MichaelJmad/Arma3-InventoryDumper]MichaelJmad/Arma3-InventoryDumper[/url]
+[*] [b]Community Credit:[/b] Special thanks to [b]NutzMcKracken[/b] for inspiring the zero-client-mod server workflow and optional server-key sideloading guidance.
+[*] [b]Audio Credits:[/b] Magazine reload and gravel walking sound effects provided royalty-free via [url=https://freesound.org]Freesound.com[/url]; bullet drop sound effect provided royalty-free via [url=https://bigsoundbank.com]BigSoundBank.com[/url].
 [/list]

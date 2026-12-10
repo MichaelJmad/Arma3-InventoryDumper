@@ -1,0 +1,52 @@
+name: Mod Compatibility Request
+description: Report a third-party mod or mission framework incompatibility (weapon pack, container, lock system, or gamemode)
+title: "[Compat]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Please Note Our Mod Support Policy
+        Inventory Dumper dynamically supports a wide variety of weapon, gear, and gameplay mods (RHS, CUP, 3CB, NIArms, ACE3, Antistasi, etc.). However, **supporting many mods does not mean we can guarantee dedicated support for every third-party mod** — investigating custom configs and maintaining mod-specific compatibility takes significant development time.
+
+        Providing exact mod versions, Workshop links, and classnames below helps us evaluate requests on a best-effort basis!
+
+  - type: input
+    id: target_mod_name
+    attributes:
+      label: Target Mod / Mission Name & Version
+      placeholder: "Example: My Weapon Pack v1.4.2"
+    validations:
+      required: true
+
+  - type: input
+    id: target_mod_link
+    attributes:
+      label: Steam Workshop / Download Link for the Target Mod
+      placeholder: "https://steamcommunity.com/sharedfiles/filedetails/?id=..."
+    validations:
+      required: true
+
+  - type: input
+    id: arma_and_invd_version
+    attributes:
+      label: Arma 3 Version & Inventory Dumper Version
+      placeholder: "Arma 3 2.18 64-bit | Inventory Dumper v2.1.0 (Build 9)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What Isn't Working & Relevant Classnames
+      description: Describe what fails (e.g., magazine caliber not matching in Repack GUI, custom container lock ignored, vehicle capacity misread) and include exact weapon/magazine/vehicle classnames if known.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rpt_logs
+    attributes:
+      label: RPT Log / Additional Context
+      description: Any relevant `.rpt` log lines or screenshots.
+    validations:
+      required: false

@@ -1,0 +1,39 @@
+name: Feature Request
+description: Suggest a new logistics feature, quality-of-life improvement, or Mission Patcher enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea that makes Arma 3 battlefield logistics cleaner or faster? Tell us about the scenario it solves!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What Problem or Friction Does This Solve?
+      placeholder: "When our squad clears an objective with 30+ bodies, ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / Behavior
+      description: How should the feature work (including any suggested CBA setting toggles)?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_area
+    attributes:
+      label: Target Area
+      options:
+        - Dump Module
+        - Collect Module
+        - Transfer Module
+        - Ammo & Magazine Logistics
+        - General UI / Audio / CBA Settings
+        - Mission Patcher / Zero-Mod Server Support
+    validations:
+      required: true
