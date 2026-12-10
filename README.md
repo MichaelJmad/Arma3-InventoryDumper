@@ -36,7 +36,7 @@ Want players to optionally run `@InventoryDumper` on your server without requiri
 
 ### Option 3: Zero-Client-Mod Server Setup (Mission-Embedded)
 Hosting a server where players should not have to download any extra mod (such as **Antistasi Ultimate**, **Antistasi Community**, **A3Wasteland**, **KP Liberation**, **Invade & Annex**, or custom Eden missions)?
-* Use the companion **[Inventory Dumper Mission Patcher](https://github.com/MichaelJmad/Arma3-InventoryDumper-MissionPatcher)** (which automatically pulls the latest mission template payload from this repository's GitHub Releases).
+* Use the companion **[Inventory Dumper Mission Patcher](tools/mission_patcher/README.md)** (downloaded as a separate standalone ZIP from [GitHub Releases](https://github.com/MichaelJmad/Arma3-InventoryDumper/releases) — it automatically pulls the latest mission template payload from this repository's Releases!).
 
 ---
 
@@ -45,17 +45,19 @@ Hosting a server where players should not have to download any extra mod (such a
 ```text
 Arma3-InventoryDumper/
 ├── addons/
-│   ├── main/        # Core engine, CBA settings, progress HUD, lock & capacity utilities
-│   ├── dump/        # Ground dumping & attachment stripping
-│   ├── collect/     # Area loot collection & casualty sweeping
-│   ├── transfer/    # Walk-to-deposit & proximity radius transfers
-│   └── ammo/        # Magazine repack GUI, caliber engine & combat consolidation
-├── keys/            # Public InventoryDumper.bikey (private keys are never committed)
-├── assets/          # Source icon assets & Workshop artwork
-├── docs/            # Blueprints, feature pipeline, decision ledger & release SOP
-├── mod.cpp          # Arma 3 mod metadata
-├── CHANGENOTE.md    # Full release changelog
-└── LICENSE          # MIT License
+│   ├── main/                # Core engine, CBA settings, progress HUD, lock & capacity utilities
+│   ├── dump/                # Ground dumping & attachment stripping
+│   ├── collect/             # Area loot collection & casualty sweeping
+│   ├── transfer/            # Walk-to-deposit & proximity radius transfers
+│   └── ammo/                # Magazine repack GUI, caliber engine & combat consolidation
+├── tools/
+│   └── mission_patcher/     # Standalone Mission Patcher sub-project (GUI .exe + CLI)
+├── keys/                    # Public InventoryDumper.bikey (private keys are never committed)
+├── assets/                  # Source icon assets & Workshop artwork
+├── docs/                    # Blueprints, feature pipeline, decision ledger & release SOP
+├── mod.cpp                  # Arma 3 mod metadata
+├── CHANGENOTE.md            # Full release changelog
+└── LICENSE                  # MIT License
 ```
 
 ---

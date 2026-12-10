@@ -1,0 +1,16 @@
+{
+  "payload_source": {
+    "github_owner": "MichaelJmad",
+    "github_repo": "Arma3-InventoryDumper",
+    "releases_api_url": "https://api.github.com/repos/MichaelJmad/Arma3-InventoryDumper/releases/latest",
+    "manifest_asset_name": "payload_manifest.json",
+    "request_timeout_seconds": 5,
+    "verify_sha256": true
+  },
+  "defaults": {
+    "output_suffix": "_ID",
+    "antistasi_include_mode": "bundle_option_b",
+    "keep_unpacked_copy": false,
+    "verbose_diagnostics": false
+  }
+}

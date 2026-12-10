@@ -1,7 +1,7 @@
 # RELEASE PACKAGING STANDARD: Inventory Dumper Ecosystem
 
 > **Document Code:** REL-STD-001  
-> **Scope:** `Arma3-InventoryDumper` (Flagship Mod + Mission Template) & `Arma3-InventoryDumper-MissionPatcher` (Standalone Patcher Sub-Project)  
+> **Repository:** `MichaelJmad/Arma3-InventoryDumper` (houses Flagship Mod `addons/`, Mission Template exporter, and Mission Patcher sub-project `tools/mission_patcher/`)  
 > **Trigger Phrase (AI-Runnable SOP):** *"Go ahead and update our release package"* / *"Cut a release for vX.Y.Z"*  
 > **Status:** AUTHORITATIVE RELEASE SPECIFICATION (WPS)  
 > **Last Updated:** 2026-12-10
@@ -10,16 +10,16 @@
 
 ## 1. Purpose & Three-Package Architecture
 
-Every official release of **Inventory Dumper: Logistics Edition** produces **three separate, self-contained ZIP distributions** plus **cryptographic verification manifests** and **standardized Release Notes**. Separating the three packages ensures:
+Every official release of **Inventory Dumper: Logistics Edition** is published to **`MichaelJmad/Arma3-InventoryDumper` GitHub Releases** as **three separate, self-contained ZIP distributions** plus **cryptographic verification manifests** and **standardized Release Notes**. Separating the three packages ensures:
 1. **Players & Modded Servers** download a lean ~1.35 MB signed Arma 3 mod without carrying a 20 MB Python `.exe`.
 2. **The Mission Patcher** automatically pulls the newest `MissionTemplate` payload from GitHub Releases whenever the mod updates—admins never need to re-download the `.exe` just to get new mod fixes.
 3. **Server Admins ("Little Timmy")** download the standalone `.exe` once and re-run it whenever a new mod version ships.
 
-| Package # | Release Filename | Host GitHub Repository | Target Audience |
+| Package # | Release Filename | GitHub Release Repo | Target Audience |
 | :--- | :--- | :--- | :--- |
 | **Package 1** | `InventoryDumper_vX.Y.Z.zip` | `MichaelJmad/Arma3-InventoryDumper` (+ Steam Workshop) | Players & modded servers running `-mod=@InventoryDumper` |
-| **Package 2** | `InventoryDumper_MissionTemplate_vX.Y.Z.zip` + `payload_manifest.json` | `MichaelJmad/Arma3-InventoryDumper` (GitHub Releases Asset) | Auto-fetched by Mission Patcher AND manual mission-makers |
-| **Package 3** | `InventoryDumper_MissionPatcher_vX.Y.Z_win64.zip` | `MichaelJmad/Arma3-InventoryDumper-MissionPatcher` | Server admins patching Antistasi / Wasteland / Liberation / custom `.pbo` missions |
+| **Package 2** | `InventoryDumper_MissionTemplate_vX.Y.Z.zip` + `payload_manifest.json` | `MichaelJmad/Arma3-InventoryDumper` | Auto-fetched by Mission Patcher AND manual mission-makers |
+| **Package 3** | `InventoryDumper_MissionPatcher_vX.Y.Z_win64.zip` | `MichaelJmad/Arma3-InventoryDumper` | Server admins patching Antistasi / Wasteland / Liberation / custom `.pbo` missions |
 
 ---
 
@@ -40,7 +40,7 @@ Verify that semantic version `X.Y.Z` and integer `build` match identically acros
 * `projects/InventoryDumper/docs/INVENTORYDUMPER-VERSION.json`
 * `projects/InventoryDumper/docs/VERSION.json`
 * `projects/InventoryDumper/CHANGENOTE.md` & `@InventoryDumper/CHANGENOTE.txt`
-* `projects/InventoryDumper-MissionPatcher/version.json` *(when Package 3 also increments)*
+* `projects/InventoryDumper/tools/mission_patcher/version.json` *(when Package 3 also increments)*
 
 ### Gate 3 — Security, Amnesia & Cleanliness Audit
 Verify **ZERO** violations across all staged release files:
@@ -136,7 +136,7 @@ InventoryDumper_MissionTemplate_vX.Y.Z.zip
 ---
 
 ### Package 3: Standalone Mission Patcher (`InventoryDumper_MissionPatcher_vX.Y.Z_win64.zip`)
-1. From `projects/InventoryDumper-MissionPatcher/`, run `pytest` and verify 100% pass.
+1. From `projects/InventoryDumper/tools/mission_patcher/`, run `pytest` and verify 100% pass.
 2. Refresh the bundled offline baseline payload snapshot inside the patcher build staging directory using the latest verified `InventoryDumper_MissionTemplate_vX.Y.Z.zip`.
 3. Build the standalone Windows executable via `python build_exe.py` (PyInstaller `--onefile --windowed`).
 4. Package into `InventoryDumper_MissionPatcher_vX.Y.Z_win64.zip`:
@@ -216,7 +216,7 @@ Every release MUST include a populated `RELEASE_NOTES_vX.Y.Z.md` following this 
 
 ## 5. GitHub & Steam Workshop Publishing Commands
 
-1. **Publish Flagship Mod + Mission Template Release (`MichaelJmad/Arma3-InventoryDumper`):**
+1. **Publish Unified GitHub Release (`MichaelJmad/Arma3-InventoryDumper` — all 3 separate ZIPs + manifest + checksums):**
    ```powershell
    gh release create vX.Y.Z `
      --repo MichaelJmad/Arma3-InventoryDumper `
@@ -225,18 +225,9 @@ Every release MUST include a populated `RELEASE_NOTES_vX.Y.Z.md` following this 
      "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\InventoryDumper_vX.Y.Z.zip" `
      "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\InventoryDumper_MissionTemplate_vX.Y.Z.zip" `
      "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\payload_manifest.json" `
+     "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\InventoryDumper_MissionPatcher_vX.Y.Z_win64.zip" `
      "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\SHA256SUMS.txt"
    ```
-   > **CRITICAL:** `payload_manifest.json` and `InventoryDumper_MissionTemplate_vX.Y.Z.zip` MUST remain attached to the `latest` release on `MichaelJmad/Arma3-InventoryDumper` so `InventoryDumper-MissionPatcher` auto-discovers them!
+   > **CRITICAL:** `payload_manifest.json` and `InventoryDumper_MissionTemplate_vX.Y.Z.zip` MUST remain attached to the `latest` release on `MichaelJmad/Arma3-InventoryDumper` so `InventoryDumper_MissionPatcher.exe` auto-discovers them! *(If a release only updates the mod and not the patcher `.exe`, omit Package 3 or attach the unchanged patcher ZIP for convenience—either way existing patcher installs auto-pull Package 2.)*
 
-2. **Publish Mission Patcher Release (`MichaelJmad/Arma3-InventoryDumper-MissionPatcher` — whenever the patcher `.exe` changes):**
-   ```powershell
-   gh release create vP.Q.R `
-     --repo MichaelJmad/Arma3-InventoryDumper-MissionPatcher `
-     --title "Inventory Dumper Mission Patcher vP.Q.R" `
-     --notes-file "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\RELEASE_NOTES_vX.Y.Z.md" `
-     "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\InventoryDumper_MissionPatcher_vP.Q.R_win64.zip" `
-     "K:\Projects\Arma\projects\InventoryDumper\release\vX.Y.Z\SHA256SUMS.txt"
-   ```
-
-3. **Steam Workshop Sync:** Push the compiled `@InventoryDumper` directory via `Scripts/ArmaModBuilder.py` (or Arma 3 Tools `Publisher.exe`) using the matching `CHANGENOTE.txt` summary.
+2. **Steam Workshop Sync:** Push the compiled `@InventoryDumper` directory via `Scripts/ArmaModBuilder.py` (or Arma 3 Tools `Publisher.exe`) using the matching `CHANGENOTE.txt` summary.

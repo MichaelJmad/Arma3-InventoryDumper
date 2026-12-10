@@ -14,11 +14,17 @@
 # Third-party reference binaries (e.g., Antistasi maps.pbo / core.pbo used for local testing)
 docs/maps/
 
-# Generated release & build staging folders
+# Generated release, PyInstaller & build staging folders
 release/
 mission_template/
 dist/
 build/
+*.spec
+*.exe
+*.zip
+tools/mission_patcher/cache/
+tools/mission_patcher/dist/
+tools/mission_patcher/build/
 
 # Python / OS / Editor artifacts
 .venv/
